@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DiaSpec 分子スペクトル計算・発光分光解析</title>
+<meta name="description" content="DiaSpec は、二原子分子の発光スペクトルを量子力学のモデルから計算し、測定に重ねて、光っている物質と回転温度・振動温度を求める Windows 用ソフトウェアです。">
+<meta property="og:title" content="DiaSpec 分子スペクトル計算・発光分光解析">
+<meta property="og:description" content="分子の光を、線の一本から計算する。測定したスペクトルから、光っている物質と温度を求めるソフトウェア。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://keipero.github.io/diaspec/">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero" id="top">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <nav aria-label="ページ内の移動">
+    <a class="logo" href="#top"><img src="img/logo-wide-dark.svg" alt="DiaSpec" width="700" height="250"></a>
+    <div><a href="#screen">画面</a><a href="#model">計算のしくみ</a><a href="#species">対応する分子</a><a href="#check">確かめ</a><a href="#contact">お問い合わせ</a></div>
+  </nav>
+  <div class="lead">
+    <h1>分子の光を、<br>線の一本から計算する。</h1>
+    <p>DiaSpec（ダイアスペック）は、二原子分子の発光スペクトルを量子力学のモデルから計算します。その計算を測定に重ねて、光っている物質と、回転温度、振動温度を求めます。</p>
+  </div>
+  <div class="plot" id="plot" role="img" aria-label="303 から 402 nm の合成スペクトルを、OH、窒素分子、窒素分子イオンの 3 つの発光に分けたグラフ">
+    <dl class="tag oh" style="--nm:312"><dt>OH</dt><dd><i>回転</i><b>501 ± 4 K</b></dd><dd><i>振動</i>3018 ± 38 K</dd></dl>
+    <dl class="tag sps" style="--nm:338.6"><dt>N<sub>2</sub> 第二正帯</dt><dd><i>回転</i><b>500 ± 4 K</b></dd><dd><i>振動</i>2997 ± 16 K</dd></dl>
+    <dl class="tag fns" style="--nm:370"><dt>N<sub>2</sub><sup>+</sup> 第一負帯</dt><dd><i>回転</i><b>487 ± 10 K</b></dd><dd><i>振動</i>2961 ± 39 K</dd></dl>
+  </div>
+  <p class="note">重なった 3 つの発光を、計算したスペクトルで分けた例です。白い線が入力、色の面が各成分です。入力は回転 500 K、振動 3000 K で作った合成データ（雑音あり）で、± は 1σ の統計誤差です。色は成分を見分けるためのものです。</p>
+</header>
+
+<main>
+<section id="screen">
+  <h2>測定したファイルを開いてから、温度が出るまで</h2>
+  <ol class="steps">
+    <li><h3>開く</h3><p>波長と強度が 2 列に並んだテキストか CSV を読み込みます。背景、スパイク、ベースラインもここで直せます。</p></li>
+    <li><h3>校正する</h3><p>水銀灯などの輝線や発光バンドから、線幅、波長のずれ、感度を求めます。</p></li>
+    <li><h3>見分ける</h3><p>候補の分子や原子を選ぶと、ピークに名前が付きます。見つからない物質は「検出されず」と示します。</p></li>
+    <li><h3>フィットする</h3><p>重なった複数の発光を同時に合わせ、回転温度と振動温度を誤差つきで出します。</p></li>
+  </ol>
+  <figure class="wide"><a href="img/fit.webp"><img src="img/fit.webp" srcset="img/fit-900.webp 900w, img/fit.webp 1770w" sizes="(max-width:1300px) 92vw, 1240px" width="1770" height="1140" alt="フィットの画面。左に発光系と設定、右にスペクトル、残差、温度の表が並ぶ"></a>
+    <figcaption>フィットの画面。合成データの例で、残差は 0.60 %、計算は 1.9 秒でした。</figcaption></figure>
+  <div class="pair">
+    <figure><a href="img/ident.webp"><img loading="lazy" src="img/ident-900.webp" width="900" height="580" alt="同定の画面。ピークごとに N2、OH、N2+ の名前が付いている"></a>
+      <figcaption><strong>ピークの正体を調べる</strong>見つかった物質は、そのままフィットに渡せます。</figcaption></figure>
+    <figure><a href="img/batch.webp"><img loading="lazy" src="img/batch-900.webp" width="900" height="580" alt="一括フィットの画面。6 つのファイルの温度の表と、時刻に対する温度のグラフ"></a>
+      <figcaption><strong>何本でも続けてフィットする</strong>時刻や電圧を変えて測ったファイルを、まとめて表とグラフにします。信用しにくい値には印が付きます。</figcaption></figure>
+  </div>
+</section>
+
+<section id="model" class="tint">
+  <h2>一つひとつの山が、回転準位の間の遷移</h2>
+  <p class="intro">OH の 306 nm 帯を、DiaSpec が計算した線から描いています。温度を上げると高い準位の線が伸び、線幅を広げると隣の線と溶け合います。</p>
+  <div class="lab">
+    <canvas id="oh" role="img" aria-label="OH A–X 系のスペクトルと、R 枝、Q 枝、P 枝の線の位置"></canvas>
+    <div class="ctl">
+      <label for="T">回転温度 <output id="To" for="T"></output></label><input id="T" type="range" min="300" max="3000" step="50" value="800">
+      <label for="w">線幅（半値全幅） <output id="wo" for="w"></output></label><input id="w" type="range" min="0" max="100" step="1" value="6">
+    </div>
+    <p class="cap">空気中の波長。振動温度は 3000 K に固定しています。高さは、いちばん高い山を 1 にそろえています。棒の高さは強さの平方根です。</p>
+  </div>
+  <div class="four">
+    <div><h3>準位</h3><p>有効ハミルトニアンを J ごとに対角化します。スピン軌道相互作用、Λ 型二重項、遠心力歪みなどを含みます。</p></div>
+    <div><h3>線の強さ</h3><p>固有ベクトルと 3j 記号から計算します。フントの場合 (a) と (b) の中間や、サテライト枝も扱えます。</p></div>
+    <div><h3>振動</h3><p>定数から RKR ポテンシャルを作り、波動関数を数値的に解いて、フランク・コンドン因子を求めます。</p></div>
+    <div><h3>新しい分子</h3><p>分光定数を入力すれば、一覧にない二原子分子の発光も計算でき、フィットに使えます。</p></div>
+  </div>
+</section>
+
+<section id="species">
+  <h2>39 の発光系と、18 種の原子・イオン</h2>
+  <div id="mol"></div>
+</section>
+
+<section id="check" class="deep">
+  <h2>どこまで確かめたか</h2>
+  <div class="figs">
+    <div><b>0.001<small> nm</small></b><p>OH の線の位置の差（中央値）。Dieke と Crosswhite の線の表 113 本のうち、対応した 106 本との比較です。</p></div>
+    <div><b>23<small> / 39 系</small></b><p>文献の線やバンドヘッドなどと照合した発光系。残りの 16 系は、帯の原点の検算までです。</p></div>
+    <div><b>900.5<small> K</small></b><p>900 K で作った OH の合成データ（雑音 2 %）を 60 回フィットした平均。ばらつきは 10 K です。N<sub>2</sub> は 450 K に対して 452.9 K、ばらつき 41 K でした。</p></div>
+  </div>
+  <h3>まだできないこと、気をつけること</h3>
+  <ul>
+    <li>計算できるのは二原子分子と原子です。三原子以上の分子は扱いません。</li>
+    <li>温度の確認は合成データで行いました。別の測り方で求めた温度との比較は、まだ行っていません。</li>
+    <li>電子状態どうしの摂動と超微細構造は扱いません。</li>
+    <li>発光系によっては、定数や帯の強度の不確かさが温度に効きます。</li>
+  </ul>
+</section>
+
+<section id="spec">
+  <h2>動作環境と機能</h2>
+  <dl class="spec">
+    <div><dt>動作環境</dt><dd>Windows（64 ビット）。Python は不要です。日本語と英語で表示できます。</dd></div>
+    <div><dt>入出力</dt><dd>2 列のテキスト、CSV。図は PDF、SVG、PNG、TIFF で保存できます。</dd></div>
+    <div><dt>前処理</dt><dd>背景、スパイク、ベースライン、平滑化、飽和の検出</dd></div>
+    <div><dt>励起温度</dt><dd>原子の線の強度から、ボルツマンプロットと線対法で推定（確認は合成データのみ）</dd></div>
+    <div><dt>電界</dt><dd>N<sub>2</sub><sup>+</sup> と N<sub>2</sub> の強度比から E/N を推定。電子輸送も計算できます（断面積データは別途必要）。</dd></div>
+  </dl>
+</section>
+</main>
+
+<footer id="contact">
+  <div>
+    <h2>お問い合わせ</h2>
+    <p>一般公開のダウンロードは、まだありません。関心のある方、質問のある方は、GitHub の Issues に書き込んでください。</p>
+    <p class="mail"><a href="https://github.com/keipero/diaspec/issues">github.com/keipero/diaspec/issues</a></p>
+    <p>書き込みには GitHub のアカウントが必要です。内容は誰でも読めるので、個人情報や未発表のデータは書かないでください。</p>
+  </div>
+  <p class="small">図と画面は、すべて計算または合成データの例です。記載は DiaSpec 2.20.0（2026 年 12 月）のものです。原子の線のデータは NIST Atomic Spectra Database、電子輸送の計算は BOLOS（Alejandro Luque、GNU Library General Public License v2）を使っています。</p>
+</footer>
+<script src="fit.js"></script>
+<script src="oh.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
