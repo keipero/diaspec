@@ -27,8 +27,8 @@
     <p>DiaSpec（ダイアスペック）は、二原子分子の発光スペクトルを量子力学のモデルから計算します。その計算を測定に重ねて、光っている物質と、回転温度、振動温度を求めます。</p>
   </div>
   <div class="plot" id="plot" role="img" aria-label="303 から 402 nm の合成スペクトルを、OH、窒素分子、窒素分子イオンの 3 つの発光に分けたグラフ">
-    <dl class="tag oh" style="--nm:312"><dt>OH</dt><dd><i>回転</i><b>501 ± 4 K</b></dd><dd><i>振動</i>3018 ± 38 K</dd></dl>
-    <dl class="tag sps" style="--nm:338.6"><dt>N<sub>2</sub> 第二正帯</dt><dd><i>回転</i><b>500 ± 4 K</b></dd><dd><i>振動</i>2997 ± 16 K</dd></dl>
+    <dl class="tag oh" style="--nm:312"><dt>OH</dt><dd><i>回転</i><b>501 ± 4 K</b></dd><dd><i>振動</i>3022 ± 48 K</dd></dl>
+    <dl class="tag sps" style="--nm:338.6"><dt>N<sub>2</sub> 第二正帯</dt><dd><i>回転</i><b>501 ± 4 K</b></dd><dd><i>振動</i>2997 ± 16 K</dd></dl>
     <dl class="tag fns" style="--nm:370"><dt>N<sub>2</sub><sup>+</sup> 第一負帯</dt><dd><i>回転</i><b>487 ± 10 K</b></dd><dd><i>振動</i>2961 ± 39 K</dd></dl>
   </div>
   <p class="note">重なった 3 つの発光を、計算したスペクトルで分けた例です。白い線が入力、色の面が各成分です。入力は回転 500 K、振動 3000 K で作った合成データ（雑音あり）で、± は 1σ の統計誤差です。色は成分を見分けるためのものです。</p>
@@ -44,7 +44,7 @@
     <li><h3>フィットする</h3><p>重なった複数の発光を同時に合わせ、回転温度と振動温度を誤差つきで出します。</p></li>
   </ol>
   <figure class="wide"><a href="img/fit.webp"><img src="img/fit.webp" srcset="img/fit-900.webp 900w, img/fit.webp 1770w" sizes="(max-width:1300px) 92vw, 1240px" width="1770" height="1140" alt="フィットの画面。左に発光系と設定、右にスペクトル、残差、温度の表が並ぶ"></a>
-    <figcaption>フィットの画面。合成データの例で、残差は 0.60 %、計算は 1.9 秒でした。</figcaption></figure>
+    <figcaption>フィットの画面。合成データの例で、残差は 0.60 % でした。</figcaption></figure>
   <div class="pair">
     <figure><a href="img/ident.webp"><img loading="lazy" src="img/ident-900.webp" width="900" height="580" alt="同定の画面。ピークごとに N2、OH、N2+ の名前が付いている"></a>
       <figcaption><strong>ピークの正体を調べる</strong>見つかった物質は、そのままフィットに渡せます。</figcaption></figure>
@@ -67,7 +67,7 @@
   <div class="four">
     <div><h3>準位</h3><p>有効ハミルトニアンを J ごとに対角化します。スピン軌道相互作用、Λ 型二重項、遠心力歪みなどを含みます。</p></div>
     <div><h3>線の強さ</h3><p>固有ベクトルと 3j 記号から計算します。フントの場合 (a) と (b) の中間や、サテライト枝も扱えます。</p></div>
-    <div><h3>振動</h3><p>定数から RKR ポテンシャルを作り、波動関数を数値的に解いて、フランク・コンドン因子を求めます。</p></div>
+    <div><h3>振動</h3><p>定数から RKR ポテンシャルを作り、波動関数を数値的に解いて、帯の強さを求めます。15 の発光系では、文献の遷移確率や遷移モーメントも使います。</p></div>
     <div><h3>新しい分子</h3><p>分光定数を入力すれば、一覧にない二原子分子の発光も計算でき、フィットに使えます。</p></div>
   </div>
 </section>
@@ -81,8 +81,8 @@
   <h2>どこまで確かめたか</h2>
   <div class="figs">
     <div><b>0.001<small> nm</small></b><p>OH の線の位置の差（中央値）。Dieke と Crosswhite の線の表 113 本のうち、対応した 106 本との比較です。</p></div>
-    <div><b>23<small> / 39 系</small></b><p>文献の線やバンドヘッドなどと照合した発光系。残りの 16 系は、帯の原点の検算までです。</p></div>
-    <div><b>900.5<small> K</small></b><p>900 K で作った OH の合成データ（雑音 2 %）を 60 回フィットした平均。ばらつきは 10 K です。N<sub>2</sub> は 450 K に対して 452.9 K、ばらつき 41 K でした。</p></div>
+    <div><b>27<small> / 39 系</small></b><p>文献の線やバンドヘッドなどと照合した発光系。残りの 12 系は、帯の原点の検算までです。</p></div>
+    <div><b>901.3<small> K</small></b><p>900 K で作った OH の合成データ（雑音 2 %）を 60 回フィットした平均。ばらつきは 12 K です。N<sub>2</sub> は 450 K に対して 447.5 K、ばらつき 43 K でした。</p></div>
   </div>
   <h3>まだできないこと、気をつけること</h3>
   <ul>
@@ -97,7 +97,7 @@
   <h2>動作環境と機能</h2>
   <dl class="spec">
     <div><dt>動作環境</dt><dd>Windows（64 ビット）。Python は不要です。日本語と英語で表示できます。</dd></div>
-    <div><dt>入出力</dt><dd>2 列のテキスト、CSV。図は PDF、SVG、PNG、TIFF で保存できます。</dd></div>
+    <div><dt>入出力</dt><dd>2 列のテキスト、CSV。図は PDF、SVG、PNG、TIFF で保存できます。フィットは Python のスクリプトに書き出せます。</dd></div>
     <div><dt>前処理</dt><dd>背景、スパイク、ベースライン、平滑化、飽和の検出</dd></div>
     <div><dt>励起温度</dt><dd>原子の線の強度から、ボルツマンプロットと線対法で推定（確認は合成データのみ）</dd></div>
     <div><dt>電界</dt><dd>N<sub>2</sub><sup>+</sup> と N<sub>2</sub> の強度比から E/N を推定。電子輸送も計算できます（断面積データは別途必要）。</dd></div>
@@ -112,7 +112,7 @@
     <p class="mail"><a href="https://github.com/keipero/diaspec/issues">github.com/keipero/diaspec/issues</a></p>
     <p>書き込みには GitHub のアカウントが必要です。内容は誰でも読めるので、個人情報や未発表のデータは書かないでください。</p>
   </div>
-  <p class="small">図と画面は、すべて計算または合成データの例です。記載は DiaSpec 2.20.0（2026 年 12 月）のものです。原子の線のデータは NIST Atomic Spectra Database、電子輸送の計算は BOLOS（Alejandro Luque、GNU Library General Public License v2）を使っています。</p>
+  <p class="small">図と画面は、すべて計算または合成データの例です。記載は DiaSpec 2.21.0（2026 年 12 月）のものです。原子の線のデータは NIST Atomic Spectra Database、電子輸送の計算は BOLOS（Alejandro Luque、GNU Library General Public License v2）を使っています。</p>
 </footer>
 <script src="fit.js"></script>
 <script src="oh.js"></script>
