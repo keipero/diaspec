@@ -88,7 +88,7 @@ const MOL = [
   ["ケイ素・金属などの化合物", [["SiF", "A–X"], ["SiCl", "B–X、B′–X"], ["SiN", "B–X"], ["SiO", "A–X"], ["SiH", "A–X"], ["AlO", "B–X"], ["AlCl", "A–X"], ["MgO", "B–X"], ["BH", "A–X"], ["BCl", "A–X"], ["PN", "A–X"]]],
   ["原子・イオン（NIST の線）", "H He C N O Ne Na Ar Fe Cu Kr Xe W Hg C+ N+ O+ Ar+".split(" ")]];
 const f = s => s.replace(/(\d)/g, "<sub>$1</sub>").replace("+", "<sup>+</sup>");
-$("mol").innerHTML = MOL.map(([h, a]) => `<div class="grp"><h3>${h}</h3>${typeof a[0] === "string" ? `<ul class="atoms">${a.map(q => `<li><b>${f(q)}</b></li>`).join("")}</ul>` : `<ul>${a.map(([q, t]) => `<li><b>${f(q)}</b><span>${t}</span></li>`).join("")}</ul>`}</div>`).join("");
+$("mol").innerHTML = MOL.map(([h, a]) => `<div class="grp"><h3>${h}</h3>${typeof a[0] === "string" ? `<ul class="atoms">${a.map(q => `<li><b><a href="references.html#el-${q.replace("+", "")}">${f(q)}</a></b></li>`).join("")}</ul>` : `<ul>${a.map(([q, t]) => `<li><b><a href="references.html#${q.replace("+", "p")}">${f(q)}</a></b><span>${t}</span></li>`).join("")}</ul>`}</div>`).join("");
 
 $("T").oninput = $("w").oninput = oh;
 let last = "", wait = 0;
